@@ -1,6 +1,7 @@
 {
-  "badge": "1 a 1",
+  "visible": true,
   "title": "clases privadas",
+  "badge": "1 a 1 prueba",
   "order": 4,
   "schedules": [
     {
@@ -16,6 +17,5 @@
       ],
       "sub_title": "Clases a tu medida."
     }
-  ],
-  "visible": true
+  ]
 }
