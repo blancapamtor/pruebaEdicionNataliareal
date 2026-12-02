@@ -2,3 +2,5 @@
   base = "NATABAILE pruebaedicion"
   publish = "."
   command = "node build.js"
+  # Publica siempre: sin esto Netlify cancelaba despliegues ("no content change")
+  ignore = "/bin/false"
