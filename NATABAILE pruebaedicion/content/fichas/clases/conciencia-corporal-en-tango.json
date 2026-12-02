@@ -1,0 +1,22 @@
+{
+  "badge": "TALLER",
+  "title": "CONCIENCIA CORPORAL EN TANGO",
+  "order": 5,
+  "schedules": [
+    {
+      "sub_title": "",
+      "city": "MADRID CENTRO",
+      "address": "C/ De La Luna 19, 1A",
+      "description": "Despertemos nuestra conciencia corporal, descubriendo una forma fluida de mover el cuerpo.",
+      "map_link": "https://www.google.com/maps/search/?api=1&query=C%2F+Paz+4+Casa+Castilla-La+Mancha+Madrid",
+      "meta_extra": "",
+      "time_slots": [
+        {
+          "day": "SABADO Y DOMINGO",
+          "time_slot": "12 A 13:30H."
+        }
+      ]
+    }
+  ],
+  "visible": true
+}

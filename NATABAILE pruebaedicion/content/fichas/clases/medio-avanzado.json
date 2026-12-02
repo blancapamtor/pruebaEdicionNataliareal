@@ -1,0 +1,39 @@
+{
+  "badge": "MILONGUEROS",
+  "title": "MEDIO/AVANZADO",
+  "order": 2,
+  "schedules": [
+    {
+      "city": "MADRID",
+      "address": "C/ Paz 4 (Casa \"Castilla-La Mancha\")",
+      "map_link": "https://www.google.com/maps/search/?api=1&query=C%2F+Paz+4+Casa+Castilla-La+Mancha+Madrid",
+      "description": "Descubrir la manera de ejecutar el movimiento en el que se sientan seguros, coordinados y disfrutando de sus sensaciones, que nos conectan con el otr@, y con sus diversas dinámicas para fluir con nuestro compañer@. Fluidez y recursos en la pista",
+      "time_slots": [
+        {
+          "day": "Jueves",
+          "time_slot": "19:00h",
+          "meta_extra": "Avanzado"
+        },
+        {
+          "day": "Jueves",
+          "time_slot": "20:30h",
+          "meta_extra": "Medio"
+        }
+      ]
+    },
+    {
+      "city": "ARANJUEZ",
+      "address": "Av. Plaza de los Toros, 57",
+      "map_link": "https://www.google.com/maps?q=Avenida+Plaza+de+Toros+57+Aranjuez",
+      "description": "Este mes veremos \"la calesita\", sus diferentes posibilidades. Perfeccionar técnicamente la ejecución del movimiento, que herramientas utilizo o tengo en cuenta para que el comienzo, el desenlace y el final de la secuencia tengan una sensación de fluidez extraordinaria.",
+      "time_slots": [
+        {
+          "day": "Martes",
+          "time_slot": "20:00h",
+          "meta_extra": "Medio"
+        }
+      ]
+    }
+  ],
+  "visible": true
+}

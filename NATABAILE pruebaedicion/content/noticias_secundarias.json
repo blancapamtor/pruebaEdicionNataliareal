@@ -1,6 +1,7 @@
 {
   "items": [
     {
+      "order": 1,
       "visible": true,
       "tag": "CLASE ",
       "status_tag": "Reserva previa",
@@ -12,6 +13,7 @@
       "body": "Esta temporada abro un espacio en el que podrás descubrir..."
     },
     {
+      "order": 2,
       "visible": true,
       "tag": "TALLER",
       "status_tag": "PLAZAS LIMITADAS",
@@ -23,6 +25,7 @@
       "body": "Despertemos nuestra conciencia corporal..."
     },
     {
+      "order": 3,
       "visible": true,
       "tag": "CLASES",
       "title": "NOTICIA DE PRUEBA",
@@ -32,6 +35,7 @@
       "status_tag": "Reserva previa"
     },
     {
+      "order": 4,
       "visible": false,
       "tag": "CLASE GRATUITA",
       "status_tag": "PLAZAS LIMITADAS",

@@ -1,58 +1,6 @@
 {
   "items": [
     {
-      "badge": "1 a 1",
-      "title": "clases privadas",
-      "order": 4,
-      "schedules": [
-        {
-          "city": "HORARIO FLEXIBLE ",
-          "address": "Sala y estudio a convenir",
-          "description": "Atención personalizada centrada al 100% en tus objetivos técnicos, corrección postural, comprensión del movimiento, practicando la ejecución, partiendo de tu propio ritmo.\n\nSala y horario a coordinar con el alumnado.",
-          "map_link": ".",
-          "time_slots": [
-            {
-              "day": "Viernes",
-              "time_slot": "A partir de las 16:00h"
-            }
-          ],
-          "sub_title": "Clases a tu medida."
-        }
-      ]
-    },
-    {
-      "badge": "BODAS",
-      "title": "COREOGRAFIAS PARA BODAS",
-      "order": 6,
-      "schedules": [
-        {
-          "city": "horario convenir",
-          "address": "sala o estudio a convenir.",
-          "description": "Coreografías personalizadas para tu gran día.",
-          "map_link": "."
-        }
-      ]
-    },
-    {
-      "badge": "ONLINE",
-      "title": "Entrenamiento en tango",
-      "order": 3,
-      "schedules": [
-        {
-          "city": "Via Zoom",
-          "address": "en casa",
-          "description": "Entrenamiento técnico desde la comodidad de tu espacio.\nObjetivo: Reconocimiento del propio cuerpo para establecer una base postural sólida, segura y equilibrada en los diferentes elementos básicos del tango.\nContenido: A través de ejercicios prácticos, optimizar la técnica mediante la repetición consciente, y el desarrollo de la alineación postural para un equilibrio optimo.\nElementos: bandas elásticas, silla, cojines,etc..\n\n   ",
-          "map_link": ".",
-          "time_slots": [
-            {
-              "day": "Martes",
-              "time_slot": "11h"
-            }
-          ]
-        }
-      ]
-    },
-    {
       "badge": "Principiantes",
       "title": "INICIACIÓN",
       "order": 1,
@@ -84,7 +32,8 @@
             }
           ]
         }
-      ]
+      ],
+      "visible": true
     },
     {
       "badge": "MILONGUEROS",
@@ -122,7 +71,49 @@
             }
           ]
         }
-      ]
+      ],
+      "visible": true
+    },
+    {
+      "badge": "ONLINE",
+      "title": "Entrenamiento en tango",
+      "order": 3,
+      "schedules": [
+        {
+          "city": "Via Zoom",
+          "address": "en casa",
+          "description": "Entrenamiento técnico desde la comodidad de tu espacio.\nObjetivo: Reconocimiento del propio cuerpo para establecer una base postural sólida, segura y equilibrada en los diferentes elementos básicos del tango.\nContenido: A través de ejercicios prácticos, optimizar la técnica mediante la repetición consciente, y el desarrollo de la alineación postural para un equilibrio optimo.\nElementos: bandas elásticas, silla, cojines,etc..\n\n   ",
+          "map_link": ".",
+          "time_slots": [
+            {
+              "day": "Martes",
+              "time_slot": "11h"
+            }
+          ]
+        }
+      ],
+      "visible": true
+    },
+    {
+      "badge": "1 a 1",
+      "title": "clases privadas",
+      "order": 4,
+      "schedules": [
+        {
+          "city": "HORARIO FLEXIBLE ",
+          "address": "Sala y estudio a convenir",
+          "description": "Atención personalizada centrada al 100% en tus objetivos técnicos, corrección postural, comprensión del movimiento, practicando la ejecución, partiendo de tu propio ritmo.\n\nSala y horario a coordinar con el alumnado.",
+          "map_link": ".",
+          "time_slots": [
+            {
+              "day": "Viernes",
+              "time_slot": "A partir de las 16:00h"
+            }
+          ],
+          "sub_title": "Clases a tu medida."
+        }
+      ],
+      "visible": true
     },
     {
       "badge": "TALLER",
@@ -143,7 +134,22 @@
             }
           ]
         }
-      ]
+      ],
+      "visible": true
+    },
+    {
+      "badge": "BODAS",
+      "title": "COREOGRAFIAS PARA BODAS",
+      "order": 6,
+      "schedules": [
+        {
+          "city": "horario convenir",
+          "address": "sala o estudio a convenir.",
+          "description": "Coreografías personalizadas para tu gran día.",
+          "map_link": "."
+        }
+      ],
+      "visible": true
     }
   ]
 }

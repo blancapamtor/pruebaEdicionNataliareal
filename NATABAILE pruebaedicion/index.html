@@ -255,6 +255,7 @@
   <!-- Script Netlify Identity -->
   <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
   
+  <script src="cards.js"></script>
   <script src="app.js"></script>
   
   <!-- Script para inyectar el año dinámicamente -->
@@ -265,7 +266,7 @@
       // Velocidad de la animación del logo: 1 = original, 2 = el doble de rápido
       const heroVideo = document.getElementById('heroVideo');
       if (heroVideo) {
-        const VELOCIDAD_LOGO = 2;
+        const VELOCIDAD_LOGO = 1.4;
         heroVideo.defaultPlaybackRate = VELOCIDAD_LOGO;
         heroVideo.playbackRate = VELOCIDAD_LOGO;
         heroVideo.addEventListener('play', () => { heroVideo.playbackRate = VELOCIDAD_LOGO; });

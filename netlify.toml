@@ -1,0 +1,4 @@
+[build]
+  base = "NATABAILE pruebaedicion"
+  publish = "."
+  command = "node build.js"
