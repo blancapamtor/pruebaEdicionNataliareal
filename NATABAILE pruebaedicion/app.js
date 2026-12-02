@@ -62,9 +62,11 @@ async function renderNews() {
   if (!featuredContainer) return;
 
   const noticiasDestacadas = await loadJSONContent('noticias_destacadas');
-  if (noticiasDestacadas && noticiasDestacadas.length > 0) {
-    const item = noticiasDestacadas[0];
-    
+  const visibles = (Array.isArray(noticiasDestacadas) ? noticiasDestacadas : [])
+    .filter(item => item && item.visible !== false);
+
+  featuredContainer.innerHTML = '';
+  visibles.forEach(item => {
     let longText = item.body || '';
     if (longText) {
       longText = longText
@@ -73,7 +75,9 @@ async function renderNews() {
         .replace(/\n/g, '<br>');
     }
 
-    featuredContainer.innerHTML = `
+    const wrapper = document.createElement('div');
+    wrapper.style.marginBottom = '24px';
+    wrapper.innerHTML = `
       <article class="news-card card-featured">
         <div class="card-media">
           <img src="${item.image || 'assets/imagenes/base.jpg'}" alt="${item.title || ''}" class="media-img" />
@@ -120,7 +124,9 @@ async function renderNews() {
       </article>
     `;
 
-    const featCard = featuredContainer.querySelector('.card-featured');
+    featuredContainer.appendChild(wrapper);
+
+    const featCard = wrapper.querySelector('.card-featured');
     const featBtn = featCard.querySelector('.js-trigger-expand-featured');
     const featContent = featCard.querySelector('.expanded-content-featured');
     const featLabel = featCard.querySelector('.btn-label');
@@ -140,7 +146,7 @@ async function renderNews() {
         }
       });
     }
-  }
+  });
 }
 // =========================================================================
 // 4. RENDERIZADO DE NOTICIAS SECUNDARIAS (Multi-archivo independiente)
@@ -150,63 +156,9 @@ async function renderSecondaryNews() {
   if (!secondaryContainer) return;
 
   try {
-    let noticias = [];
-
-    // 1. Intentar escanear la carpeta directamente vía GitHub API
-    try {
-      const repoResponse = await fetch(`https://api.github.com/repos/blancapamtor/pruebaEdicionNataliareal/contents/content/noticias_secundarias?cb=${Date.now()}`);
-      if (repoResponse.ok) {
-        const files = await repoResponse.json();
-        const jsonFiles = files.filter(f => f.name.endsWith('.json'));
-        
-        const peticiones = jsonFiles.map(f => 
-          fetch(`./content/noticias_secundarias/${f.name}?v=${Date.now()}`)
-            .then(r => r.ok ? r.json() : null)
-            .catch(() => null)
-        );
-        const res = await Promise.all(peticiones);
-        noticias = res.filter(Boolean);
-      }
-    } catch (err) {
-      console.warn("API de GitHub no disponible, pasando a barrido de slugs", err);
-    }
-
-    // 2. Si la API de GitHub no devuelve archivos o falla por caché, barrer slugs comunes
-    if (!noticias || noticias.length === 0) {
-      const slugsAEscanear = [
-        'iniciacion-al-baile',
-        'taller-conciencia-corporal',
-        'noticia-de-prueba',
-        'noticia-de-prueba-1',
-        'noticia-de-prueba-2',
-        'noticia-de-prueba-3',
-        'noticia-de-prueba-4',
-        'noticia-de-prueba-5'
-      ];
-
-      // Generar automáticamente del 1 al 20 por si le asignan slugs numerados
-      for (let i = 1; i <= 20; i++) {
-        slugsAEscanear.push(`noticia-${i}`, `noticia_secundaria_${i}`, `noticia_${i}`);
-      }
-
-      const peticiones = slugsAEscanear.map(slug => 
-        fetch(`./content/noticias_secundarias/${slug}.json?v=${Date.now()}`)
-          .then(r => r.ok ? r.json() : null)
-          .catch(() => null)
-      );
-
-      const resultados = await Promise.all(peticiones);
-      noticias = resultados.filter(Boolean);
-    }
-
-    // 3. Eliminar duplicados si coinciden por título
-    const unicosMap = new Map();
-    noticias.forEach(item => {
-      if (item && (item.title || item.titulo)) {
-        unicosMap.set(item.title || item.titulo, item);
-      }
-    });
-    const listaNoticias = Array.from(unicosMap.values());
+    const noticias = await loadJSONContent('noticias_secundarias');
+    const listaNoticias = (Array.isArray(noticias) ? noticias : [])
+      .filter(item => item && item.visible !== false);
 
     secondaryContainer.innerHTML = '';
 
@@ -304,10 +256,11 @@ async function renderClasses() {
   const container = document.getElementById('classes-container');
   if (!container) return;
 
-  const classList = await loadJSONContent('clases');
+  const data = await loadJSONContent('clases');
+  const classList = (Array.isArray(data) ? data : []).filter(item => item && item.visible !== false);
 
-  if (!classList || classList.length === 0) {
-    container.innerHTML = '<p style="text-align: center; color: #64748b; grid-column: 1/-1;">No se pudieron cargar las clases.</p>';
+  if (classList.length === 0) {
+    container.innerHTML = '<p style="text-align: center; color: #64748b; grid-column: 1/-1;">Pronto habrá nuevas clases.</p>';
     return;
   }
 
@@ -451,8 +404,10 @@ async function renderGallery() {
   try {
     const items = await loadJSONContent('galeria');
 
-    if (items && items.length > 0) {
-      container.innerHTML = items.map(item => {
+    const visibles = (Array.isArray(items) ? items : []).filter(item => item && item.visible !== false);
+
+    if (visibles.length > 0) {
+      container.innerHTML = visibles.map(item => {
         const src = item.file_url || item.image;
         if (!src) return '';
 

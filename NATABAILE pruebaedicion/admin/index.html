@@ -418,10 +418,25 @@
     // ==========================================
     // 6. REGISTRO DE PLANTILLAS EN DECAP CMS
     // ==========================================
-    CMS.registerPreviewTemplate('clases', ClassPreview);
+    // Muestra en la vista previa todos los elementos visibles de una lista
+    const listPreview = (Card) => createClass({
+      render: function() {
+        const data = this.props.entry.getIn(['data', 'items']);
+        const items = data ? data.toArray().filter(i => i && i.get('visible') !== false) : [];
+        return h('div', {}, items.map((item, index) => h(Card, Object.assign({}, this.props, {
+          key: index,
+          widgetFor: null,
+          entry: { getIn: (path) => item.get(path[1]) }
+        }))));
+      }
+    });
+    const ClassListPreview = listPreview(ClassPreview);
+    const SecondaryListPreview = listPreview(SecondaryNewsPreview);
+
+    CMS.registerPreviewTemplate('clases', ClassListPreview);
     CMS.registerPreviewTemplate("noticias_destacadas", FeaturedNewsPreview);
     CMS.registerPreviewTemplate("noticias_destacadas_page", FeaturedNewsPreview);
-    CMS.registerPreviewTemplate("noticias_secundarias", SecondaryNewsPreview);
+    CMS.registerPreviewTemplate("noticias_secundarias", SecondaryListPreview);
     CMS.registerPreviewTemplate("noticias_secundarias_page", SecondaryNewsPreview);
     CMS.registerPreviewTemplate("galeria", GalleryPreview);
     CMS.registerPreviewTemplate("galeria_page", GalleryPreview);

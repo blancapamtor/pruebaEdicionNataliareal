@@ -261,6 +261,15 @@
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       const year = new Date().getFullYear();
+
+      // Velocidad de la animación del logo: 1 = original, 2 = el doble de rápido
+      const heroVideo = document.getElementById('heroVideo');
+      if (heroVideo) {
+        const VELOCIDAD_LOGO = 2;
+        heroVideo.defaultPlaybackRate = VELOCIDAD_LOGO;
+        heroVideo.playbackRate = VELOCIDAD_LOGO;
+        heroVideo.addEventListener('play', () => { heroVideo.playbackRate = VELOCIDAD_LOGO; });
+      }
       
       const seasonYear = document.getElementById('current-year');
       if (seasonYear) seasonYear.textContent = year;
