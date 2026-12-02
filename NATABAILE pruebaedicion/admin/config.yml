@@ -251,7 +251,7 @@ collections:
       fields:
       - label: Foto o vídeo
         name: file_url
-        widget: file
+        widget: miniatura
         required: true
         hint: Máximo 25 MB
       - label: Texto debajo (opcional)

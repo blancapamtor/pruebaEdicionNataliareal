@@ -84,6 +84,38 @@
       }
     });
 
+    // Campo "Foto o vídeo" con miniatura: el selector de archivos de Decap con la imagen encima
+    const FileWidget = CMS.getWidget('file');
+    const ThumbControl = createClass({
+      // El selector necesita recibir siempre los cambios (p. ej. al elegir un archivo)
+      shouldComponentUpdate: function() { return true; },
+      render: function() {
+        const value = this.props.value;
+        let thumb = null;
+        if (typeof value === 'string' && value) {
+          const asset = String(this.props.getAsset(value, this.props.field) || '');
+          const isVideo = /\.(mp4|webm|mov|ogg)$/i.test(value);
+          const fallback = /^(https?:|\/)/.test(value) ? value : '/' + value;
+          thumb = h(isVideo ? 'video' : 'img', {
+            key: value + asset,
+            src: asset || fallback,
+            controls: isVideo,
+            muted: true,
+            preload: 'metadata',
+            alt: 'Miniatura',
+            onError: (e) => {
+              if (e.target.dataset.retry) return;
+              e.target.dataset.retry = '1';
+              e.target.src = fallback;
+            },
+            style: { display: 'block', height: '140px', maxWidth: '100%', objectFit: 'contain', borderRadius: '8px', background: '#f1f5f9', margin: '12px 12px 0' }
+          });
+        }
+        return h('div', {}, thumb, h(FileWidget.control, this.props));
+      }
+    });
+    CMS.registerWidget('miniatura', ThumbControl, FileWidget.preview);
+
     // Registro de las vistas previas
     CMS.registerPreviewTemplate('clases', ClassPreview);
     CMS.registerPreviewTemplate('noticias_destacadas', FeaturedPreview);
