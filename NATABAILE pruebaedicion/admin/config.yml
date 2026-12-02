@@ -235,48 +235,39 @@ collections:
   editor:
     preview: true
   files:
-  - label: 4. Fotos y vídeos
+  - label: Todas las fotos y vídeos
     name: galeria
     file: NATABAILE pruebaedicion/content/galeria.json
-    description: Sube, cambia, ordena o quita fotos y vídeos.
+    description: Todo se ve junto a la derecha. Arrastra para ordenar y pulsa Publicar al terminar.
     fields:
-    - label: Fotos y vídeos
+    - label: Galería
       label_singular: foto o vídeo
       name: items
       widget: list
       required: false
-      collapsed: true
+      collapsed: false
       minimize_collapsed: false
-      summary: '{{fields.title}} {{fields.caption}}'
+      summary: '{{fields.caption}}'
       fields:
-      - label: Mostrar en la web
-        name: visible
-        widget: boolean
-        default: true
-        required: false
-        hint: Apágalo para ocultarlo sin borrarlo.
       - label: Foto o vídeo
         name: file_url
         widget: file
         required: true
         hint: Máximo 25 MB
-      - label: Texto bajo la foto
+      - label: Texto debajo (opcional)
         name: caption
         widget: string
         required: false
+      - label: Mostrar en la web
+        name: visible
+        widget: boolean
+        default: true
+        required: false
       - label: Descripción
         name: title
-        widget: string
-        required: false
+        widget: hidden
         default: Natalia Vicente
-        hint: Ayuda a Google y a lectores de pantalla
       - label: Formato
         name: layout_type
-        widget: select
-        required: false
+        widget: hidden
         default: item-1
-        options:
-        - label: Normal
-          value: item-1
-        - label: Alternativo
-          value: item-2

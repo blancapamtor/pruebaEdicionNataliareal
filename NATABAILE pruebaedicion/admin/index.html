@@ -66,86 +66,21 @@
     const FeaturedPreview = cardPreview(item => `<section class="news-section" style="padding:24px 12px;"><div style="max-width:560px;margin:0 auto;">${featuredCardHTML(item)}</div></section>`);
     const SecondaryPreview = cardPreview(item => `<section class="news-section" style="padding:24px 12px;"><aside class="news-sidebar" style="max-width:420px;margin:0 auto;">${secondaryCardHTML(item)}</aside></section>`);
 
-    // ==========================================
-    // 5. PREVISUALIZACIÓN DE GALERÍA + MINIATURAS EN PANEL IZQUIERDO
-    // ==========================================
+    // Vista previa de la galería completa, igual que en la web
     const GalleryPreview = createClass({
       render: function() {
-        const entry = this.props.entry;
-        const itemsData = entry.getIn(['data', 'items']);
-        const items = itemsData ? itemsData.toJS() : [];
-        const getAsset = this.props.getAsset;
-
-        // Inyección de miniaturas en las barras colapsadas de la lista izquierda
-        setTimeout(() => {
-          const listBars = document.querySelectorAll('div[class*="ListItemTopBar"]');
-          listBars.forEach((bar, index) => {
-            if (items[index] && items[index].file_url) {
-              const src = items[index].file_url;
-              const imgUrl = getAsset(src);
-              
-              if (!bar.querySelector('.cms-list-thumb')) {
-                const img = document.createElement('img');
-                img.src = imgUrl;
-                img.className = 'cms-list-thumb';
-                img.style.cssText = 'width: 36px; height: 36px; object-fit: cover; border-radius: 6px; margin-right: 10px; border: 1px solid #cbd5e1; flex-shrink: 0;';
-                
-                const titleEl = bar.querySelector('[class*="TopBarTitle"]');
-                if (titleEl) {
-                  titleEl.prepend(img);
-                }
-              }
-            }
-          });
-        }, 150);
-
-        return h('section', { className: 'multimedia-section', style: { padding: '20px', background: '#ffffff', minHeight: '100vh' } },
-          h('div', { className: 'container' },
-            h('h2', { className: 'section-title', style: { marginBottom: '20px', fontSize: '1.5rem', color: '#00c4f0' } }, 'VISTA PREVIA DE GALERÍA'),
-            
-            h('div', { className: 'gallery-grid' },
-              items.map((item, index) => {
-                const src = item.file_url || item.image;
-                if (!src) return null;
-
-                const mediaUrl = getAsset(src);
-                const altText = item.title || 'Galería Natalia Vicente';
-                const captionText = item.caption || '';
-                const isVideo = src.match(/\.(mp4|webm|mov|ogg)$/i);
-
-                return h('figure', { key: index, className: 'gallery-item', style: { margin: 0, display: 'flex', flexDirection: 'column' } },
-                  isVideo 
-                    ? h('video', { 
-                        src: mediaUrl, 
-                        controls: true, 
-                        muted: true, 
-                        loop: true,
-                        playsInline: true,
-                        style: { width: '100%', height: 'auto', display: 'block', borderRadius: '8px 8px 0 0' } 
-                      })
-                    : h('img', { 
-                        src: mediaUrl, 
-                        alt: altText,
-                        style: { width: '100%', height: 'auto', display: 'block', borderRadius: '8px 8px 0 0' } 
-                      }),
-                  captionText 
-                    ? h('figcaption', { 
-                        style: { 
-                          padding: '8px 12px', 
-                          fontSize: '0.85rem', 
-                          color: '#475569', 
-                          background: '#f8fafc', 
-                          borderTop: '1px solid #e2e8f0',
-                          borderRadius: '0 0 8px 8px',
-                          fontStyle: 'italic'
-                        } 
-                      }, captionText) 
-                    : null
-                );
-              })
-            )
-          )
-        );
+        const data = this.props.entry.getIn(['data', 'items']);
+        const items = (data ? data.toJS() : []).filter(i => i && i.visible !== false && i.file_url);
+        const html = items.map(item => {
+          const isVideo = /\.(mp4|webm|mov|ogg)$/i.test(item.file_url);
+          return galleryItemHTML(Object.assign({}, item, {
+            file_url: String(this.props.getAsset(item.file_url)),
+            media_type: isVideo ? 'video' : 'image'
+          }));
+        }).join('');
+        return h('div', {
+          dangerouslySetInnerHTML: { __html: `<section class="multimedia-section" style="padding:20px 12px;"><div class="container"><h2 class="section-title">MULTIMEDIA</h2><div class="gallery-grid" style="column-count:3;column-gap:12px;">${html}</div></div></section>` }
+        });
       }
     });
 

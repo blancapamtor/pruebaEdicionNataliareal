@@ -178,3 +178,24 @@ function classCardHTML(item) {
     </article>
   `;
 }
+
+function galleryItemHTML(item) {
+        const src = item.file_url || item.image;
+        if (!src) return '';
+
+        const isVideo = item.media_type === 'video' || src.match(/\.(mp4|webm|mov|ogg)$/i);
+        const layoutClass = item.layout_type || 'item-1';
+        const title = item.title || 'Tango Natalia Vicente';
+        const captionText = item.caption || '';
+
+        return `
+          <figure class="gallery-item ${layoutClass}">
+            ${isVideo ? `
+              <video src="${src}" autoplay loop muted playsinline controlslist="nodownload"></video>
+            ` : `
+              <img src="${src}" alt="${title}" loading="lazy">
+            `}
+            ${captionText ? `<figcaption class="gallery-caption">${captionText}</figcaption>` : ''}
+          </figure>
+        `;
+}

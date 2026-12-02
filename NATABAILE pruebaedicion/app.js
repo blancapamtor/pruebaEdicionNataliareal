@@ -238,26 +238,7 @@ async function renderGallery() {
     const visibles = (Array.isArray(items) ? items : []).filter(item => item && item.visible !== false);
 
     if (visibles.length > 0) {
-      container.innerHTML = visibles.map(item => {
-        const src = item.file_url || item.image;
-        if (!src) return '';
-
-        const isVideo = item.media_type === 'video' || src.match(/\.(mp4|webm|mov|ogg)$/i);
-        const layoutClass = item.layout_type || 'item-1';
-        const title = item.title || 'Tango Natalia Vicente';
-        const captionText = item.caption || '';
-
-        return `
-          <figure class="gallery-item ${layoutClass}">
-            ${isVideo ? `
-              <video src="${src}" autoplay loop muted playsinline controlslist="nodownload"></video>
-            ` : `
-              <img src="${src}" alt="${title}" loading="lazy">
-            `}
-            ${captionText ? `<figcaption class="gallery-caption">${captionText}</figcaption>` : ''}
-          </figure>
-        `;
-      }).join('');
+      container.innerHTML = visibles.map(item => galleryItemHTML(item)).join('');
     } else {
       container.innerHTML = '<p style="text-align: center; color: #64748b; grid-column: 1/-1;">No hay multimedia disponible.</p>';
     }
